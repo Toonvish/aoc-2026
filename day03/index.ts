@@ -22,17 +22,16 @@ async function main_01() {
     console.log("Result1:", result)
 }
 
-
-function round(value: number): number {
-    return Number.parseFloat(value.toFixed(5))
+function calcDiff(tree1: [number, number], tree2: [number, number]) {
+    return ((tree2[0] - tree1[0]) ** 2) + ((tree2[1] - tree1[1]) ** 2)
 }
 
 async function main_02() {
-    const file = Bun.file(`${__dirname}/example.txt`)
+    const file = Bun.file(`${__dirname}/input.txt`)
     const text = (await file.text()).trim()
 
     const lines = text.split("\n")
-    const trees = []
+    const trees: [number, number][] = []
     let result = 0
 
     for (let y = 0; y < lines.length; y++) {
@@ -43,19 +42,17 @@ async function main_02() {
     }
 
     for (let i = 0; i < trees.length; i++) {
-        const diffs = []
         for (let j = i + 1; j < trees.length; j++) {
-            const diff = round(Math.sqrt(((trees[j][0] - trees[i][0]) ** 2) + ((trees[j][1] - trees[i][1]) ** 2)))
-            diffs.push(diff)
-            // const diagonal = Math.sqrt(2) * diff
-            // console.log(diff, diagonal)
-        }
-        // console.log(diffs)
-        for (let k = 0; k < diffs.length; k++) {
-            const set = new Set(diffs.slice(k + 1))
-            if (set.has(diffs[k]) && set.has(round(Math.sqrt(2) * diffs[k])))
-                result++
-
+            const diff = calcDiff(trees[i], trees[j])
+            const diagonal = 2 * diff 
+            for (let k = j + 1; k < trees.length; k++) {
+                if (diff === calcDiff(trees[i], trees[k]) && calcDiff(trees[j], trees[k]) === diagonal) {
+                    for (let l = k + 1; l < trees.length; l++) {
+                        if (calcDiff(trees[i], trees[l]) === diagonal && diff === calcDiff(trees[k], trees[l]) && diff === calcDiff(trees[j], trees[l]))
+                            result++
+                    }
+                }
+            }
         }
     }
 
