@@ -44,7 +44,7 @@ async function main_02() {
     for (let i = 0; i < trees.length; i++) {
         for (let j = i + 1; j < trees.length; j++) {
             const diff = calcDiff(trees[i], trees[j])
-            const diagonal = 2 * diff 
+            const diagonal = 2 * diff
             for (let k = j + 1; k < trees.length; k++) {
                 if (diff === calcDiff(trees[i], trees[k]) && calcDiff(trees[j], trees[k]) === diagonal) {
                     for (let l = k + 1; l < trees.length; l++) {
